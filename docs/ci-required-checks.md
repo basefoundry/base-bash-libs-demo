@@ -40,3 +40,8 @@ For local validation, run `./tests/validate.sh` with
 the consumer and artifact contracts on the current host and Bash runtime. It
 does not reproduce the hosted Bash 4.2.53 image or both Ubuntu and macOS
 artifact matrix legs; those remain hosted-only coverage.
+
+The shared SPDX setup action selects Python 3.13 for the hash-locked validator
+and checks its parser and semantic-validator imports before running tests.
+This keeps validator setup independent of runner and Homebrew Python upgrades;
+the pinned dependencies currently fail to import on Python 3.15.
