@@ -19,11 +19,15 @@ pinned SPDX dependency in `tests/requirements-artifacts.txt`. In a Base workspac
 run `basectl setup base-bash-libs-demo` before testing; direct validation must
 use the prepared interpreter or set `SPDX_VALIDATOR_PYTHON` accordingly.
 
-Use an issue and a dedicated canonical worktree. This repository keeps its
-Project item In Progress while a PR is open; it does not use In Review in the
-workflow. Only a merged PR becomes Done. Framework upgrades and releases follow
-their own pin, evidence, compatibility, and required-check contracts.
+Use an issue, an issue-backed branch named
+`<category>/<issue>-<YYYYMMDD>-<slug>`, and a dedicated Git worktree for each pull
+request. This repository keeps its Project item In Progress while a PR is open;
+it does not use In Review in the workflow. Only a merged PR becomes Done.
+Framework upgrades and releases follow their own pin, evidence, compatibility,
+and required-check contracts.
 
 Sources: [contribution guide](../CONTRIBUTING.md), [agent guidance](../AGENTS.md),
-[validation driver](../tests/validate.sh), and
-[required checks](../docs/ci-required-checks.md).
+[validation driver](../tests/validate.sh),
+[required checks](../docs/ci-required-checks.md),
+[framework updates](../docs/framework-updates.md), and
+[release process](../docs/release-process.md).

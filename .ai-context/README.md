@@ -24,4 +24,5 @@ files deterministically. Links outside this directory are source references;
 the exporter does not inline their targets. Keep core explanations self-contained.
 Use real regular files, not symlinks. Store generated bundles outside the project
 and keep generation timestamps out of source pages so unchanged exports remain
-byte-identical. This pack is picked up automatically by workspace export jobs.
+byte-identical. Export is manual (`basectl export-context`); neither Base nor
+this repository schedules it.

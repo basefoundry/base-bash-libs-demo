@@ -19,5 +19,7 @@ Framework distribution and provenance remain under `vendor/` and are checked by
 this repository. Do not edit vendor files to fix application behavior.
 
 Sources: [application](../lib/beacon.sh), [launcher](../bin/beacon),
-[lifecycle guide](../docs/lifecycle-and-automation.md), and
-[framework updates](../docs/framework-updates.md).
+[lifecycle guide](../docs/lifecycle-and-automation.md),
+[framework updates](../docs/framework-updates.md),
+[bundle format and trust boundary](../docs/bundle-format-and-trust-boundary.md),
+and [release process](../docs/release-process.md).
