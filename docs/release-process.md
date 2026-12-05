@@ -11,14 +11,23 @@ release, and a framework pin update does not publish Beacon by itself.
 
 ## Standalone Artifact Gate
 
-Artifact tests require the independent pinned SPDX validator. Install it once in
-a virtual environment and point the tests at that interpreter:
+Artifact tests require the independent pinned SPDX validator. Python 3.13 is the
+supported validator runtime for the current hash lock, matching CI. Install
+Python 3.13 so `python3.13` is available, then create a virtual environment and
+point the tests at that interpreter:
 
 ```bash
-python3 -m venv /tmp/beacon-spdx-validator
+python3.13 -m venv /tmp/beacon-spdx-validator
 /tmp/beacon-spdx-validator/bin/pip install --require-hashes -r tests/requirements-artifacts.txt
 export SPDX_VALIDATOR_PYTHON=/tmp/beacon-spdx-validator/bin/python
 ```
+
+The pinned dependencies do not support Python 3.15: `beartype==0.22.9` imports
+`typing.no_type_check_decorator`, which was removed in Python 3.15. The named
+`python3.13` command above also works when the host's default `python3` is 3.15.
+`tests/validate.sh` checks the parser and semantic-validator imports before
+running the validation suites and reports an unavailable validator with setup
+instructions if either import fails.
 
 The requirements file is a generated lock for the direct SPDX validator and
 all of its transitive dependencies. It includes hashes for the supported

@@ -238,8 +238,11 @@ basectl test base-bash-libs-demo
 
 The setup command reads `test.requirements` from `base_manifest.yaml` and
 installs the pinned `spdx-tools` validator used by standalone artifact tests.
-If you invoke a test script directly, activate that environment or set
-`SPDX_VALIDATOR_PYTHON` to its Python interpreter.
+Use Python 3.13 for the validator, matching CI; the pinned dependencies do not
+support Python 3.15. For direct test-script invocations or a project environment
+with an incompatible Python, follow the
+[Python 3.13 validator setup](docs/release-process.md#standalone-artifact-gate),
+which exports `SPDX_VALIDATOR_PYTHON` to the prepared interpreter.
 
 CI runs the full suite on Ubuntu and macOS with Homebrew Bash, plus a
 network-disabled smoke test on the exact minimum Bash 4.2.53 runtime.

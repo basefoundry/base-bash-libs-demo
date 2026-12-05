@@ -56,8 +56,11 @@ basectl test base-bash-libs-demo
 
 The repository manifest declares the pinned artifact-test dependency in
 `test.requirements`. Run setup before testing so the SPDX validator is installed
-in the project environment; direct test-script invocations must either use that
-interpreter or set `SPDX_VALIDATOR_PYTHON` explicitly.
+in the project environment. Use Python 3.13 for the validator, matching CI; the
+pinned dependencies do not support Python 3.15. For direct test-script invocations
+or a project environment with an incompatible Python, follow the
+[Python 3.13 validator setup](docs/release-process.md#standalone-artifact-gate)
+and set `SPDX_VALIDATOR_PYTHON` to that prepared interpreter.
 
 Because `test.requirements` contributes to the manifest trust identity, adding or
 changing that file makes existing `basectl trust allow` approvals stale. Review
