@@ -36,7 +36,9 @@ that change, verify that the ruleset requires the exact aggregate check name
 above for pull requests targeting `main`.
 
 For local validation, run `./tests/validate.sh` with
-`SPDX_VALIDATOR_PYTHON` pointing to the validator environment. This exercises
+`SPDX_VALIDATOR_PYTHON` pointing to the Python 3.13 validator environment prepared
+with the [local setup recipe](release-process.md#standalone-artifact-gate),
+matching CI. The pinned dependencies do not support Python 3.15. This exercises
 the consumer and artifact contracts on the current host and Bash runtime. It
 does not reproduce the hosted Bash 4.2.53 image or both Ubuntu and macOS
 artifact matrix legs; those remain hosted-only coverage.

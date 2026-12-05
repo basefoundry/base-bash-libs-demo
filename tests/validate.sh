@@ -85,7 +85,11 @@ for executable in bin/beacon examples/minimal-cli scripts/release-artifact scrip
 done
 
 validate_spdx_python="${SPDX_VALIDATOR_PYTHON:-python3}"
-if ! "$validate_spdx_python" -c 'import spdx_tools' > /dev/null 2>&1; then
+if ! "$validate_spdx_python" - > /dev/null 2>&1 <<'PY'
+from spdx_tools.spdx.parser.parse_anything import parse_file
+from spdx_tools.spdx.validation.document_validator import validate_full_spdx_document
+PY
+then
     printf 'The pinned SPDX validator is unavailable through %s. Run "basectl setup base-bash-libs-demo" or set SPDX_VALIDATOR_PYTHON to the prepared interpreter.\n' \
         "$validate_spdx_python" >&2
     exit 1
