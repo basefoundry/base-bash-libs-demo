@@ -18,6 +18,9 @@ Development validation is `./tests/validate.sh`. The artifact checks require the
 pinned SPDX dependency in `tests/requirements-artifacts.txt`. In a Base workspace,
 run `basectl setup base-bash-libs-demo` before testing; direct validation must
 use the prepared interpreter or set `SPDX_VALIDATOR_PYTHON` accordingly.
+The hash-locked validator needs Python 3.13 (matching CI) because its pinned
+dependencies do not support Python 3.15; use the
+[release-process recipe](../docs/release-process.md#standalone-artifact-gate) to prepare it.
 
 Use an issue, an issue-backed branch named
 `<category>/<issue>-<YYYYMMDD>-<slug>`, and a dedicated Git worktree for each pull

@@ -24,6 +24,8 @@ required_files=(
     tests/requirements-artifacts.txt
     tests/requirements-artifacts.in
     tests/validate-spdx.py
+    tests/spdx-validator.sh
+    tests/spdx-preflight.bats
     tests/artifact-evidence.py
     scripts/verify-vendor
     tests/beacon.bats
@@ -84,17 +86,8 @@ for executable in bin/beacon examples/minimal-cli scripts/release-artifact scrip
     }
 done
 
-validate_spdx_python="${SPDX_VALIDATOR_PYTHON:-python3}"
-if ! "$validate_spdx_python" - > /dev/null 2>&1 <<'PY'
-from spdx_tools.spdx.parser.parse_anything import parse_file
-from spdx_tools.spdx.validation.document_validator import validate_full_spdx_document
-PY
-then
-    printf 'The pinned SPDX validator is unavailable through %s. Run "basectl setup base-bash-libs-demo" or set SPDX_VALIDATOR_PYTHON to the prepared interpreter.\n' \
-        "$validate_spdx_python" >&2
-    exit 1
-fi
-export SPDX_VALIDATOR_PYTHON="$validate_spdx_python"
+source tests/spdx-validator.sh
+spdx_validator_preflight || exit $?
 
 ./scripts/verify-vendor || exit $?
 
@@ -102,7 +95,7 @@ command -v shellcheck > /dev/null 2>&1 || {
     printf 'shellcheck is required.\n' >&2
     exit 1
 }
-shellcheck bin/beacon examples/minimal-cli lib/beacon.sh scripts/release-artifact scripts/verify-vendor scripts/resolve-framework-ref tests/validate.sh tests/bash-42-smoke.sh tests/candidate-smoke.sh tests/docs-examples.sh tests/docs-before-after.sh tests/docs-contracts.sh tests/external-consumer-walkthrough.sh tests/minimal-consumer.sh tests/release-artifact.sh || exit $?
+shellcheck bin/beacon examples/minimal-cli lib/beacon.sh scripts/release-artifact scripts/verify-vendor scripts/resolve-framework-ref tests/validate.sh tests/spdx-validator.sh tests/bash-42-smoke.sh tests/candidate-smoke.sh tests/docs-examples.sh tests/docs-before-after.sh tests/docs-contracts.sh tests/external-consumer-walkthrough.sh tests/minimal-consumer.sh tests/release-artifact.sh || exit $?
 
 ./tests/docs-examples.sh || exit $?
 ./tests/docs-contracts.sh || exit $?
@@ -113,7 +106,7 @@ command -v bats > /dev/null 2>&1 || {
     printf 'bats is required.\n' >&2
     exit 1
 }
-bats tests/beacon.bats tests/lifecycle.bats tests/candidate.bats tests/vendor.bats tests/framework-ref.bats || exit $?
+bats tests/spdx-preflight.bats tests/beacon.bats tests/lifecycle.bats tests/candidate.bats tests/vendor.bats tests/framework-ref.bats || exit $?
 
 ./tests/bash-42-smoke.sh || exit $?
 ./tests/candidate-smoke.sh "$PWD/vendor/base-bash-libs" || exit $?

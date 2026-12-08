@@ -25,9 +25,12 @@ export SPDX_VALIDATOR_PYTHON=/tmp/beacon-spdx-validator/bin/python
 The pinned dependencies do not support Python 3.15: `beartype==0.22.9` imports
 `typing.no_type_check_decorator`, which was removed in Python 3.15. The named
 `python3.13` command above also works when the host's default `python3` is 3.15.
-`tests/validate.sh` checks the parser and semantic-validator imports before
-running the validation suites and reports an unavailable validator with setup
-instructions if either import fails.
+Both `tests/validate.sh` and `tests/release-artifact.sh` check the parser and
+semantic-validator imports before running validation or building artifacts.
+If either import fails, they report one diagnostic line naming Python 3.13 and
+this recipe, with `basectl setup` guidance for a missing project environment and
+`SPDX_VALIDATOR_PYTHON` guidance for the prepared interpreter. A failed preflight
+leaves no artifact-test temporary directory behind.
 
 The requirements file is a generated lock for the direct SPDX validator and
 all of its transitive dependencies. It includes hashes for the supported
