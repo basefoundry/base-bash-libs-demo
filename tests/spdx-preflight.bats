@@ -2,6 +2,7 @@
 
 setup() {
     REPO_ROOT="$(cd "$BATS_TEST_DIRNAME/.." && pwd -P)"
+    cd "$REPO_ROOT" || return 1
     TEST_ROOT="$BATS_TEST_TMPDIR/spdx preflight"
     TEST_PYTHON="${SPDX_VALIDATOR_PYTHON:-python3}"
     mkdir -p "$TEST_ROOT/tmp" "$TEST_ROOT/stub/spdx_tools"
@@ -20,8 +21,9 @@ SH
 check_failed_preflight() {
     local entry_point="$1" interpreter="$2"
 
-    # Keep shell tracing separate from the diagnostic, and detect even an
-    # attempted build that fails before producing an artifact.
+    # Keep tracing separate from the diagnostic, and detect attempted builds
+    # even if no artifact is produced. validate.sh runs an untraced child,
+    # so its cases also reject the child invocation.
     run env SPDX_VALIDATOR_PYTHON="$interpreter" TMPDIR="$TEST_ROOT/tmp" \
         BASH_XTRACEFD=9 bash -x "$REPO_ROOT/$entry_point" 9> "$TEST_ROOT/trace"
     [ "$status" -eq 1 ]
@@ -32,6 +34,11 @@ check_failed_preflight() {
     [[ "$output" == *"SPDX_VALIDATOR_PYTHON"* ]]
     if grep -Eq 'scripts/release-artifact.* build([[:space:]]|$)' "$TEST_ROOT/trace"; then
         printf 'Artifact building started after a failed SPDX preflight.\n' >&2
+        return 1
+    fi
+    if [[ "$entry_point" == tests/validate.sh ]] &&
+        grep -Eq '^\++ \./tests/release-artifact\.sh([[:space:]]|$)' "$TEST_ROOT/trace"; then
+        printf 'Artifact validation started after a failed SPDX preflight.\n' >&2
         return 1
     fi
     if [[ "$entry_point" == tests/release-artifact.sh ]]; then
