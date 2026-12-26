@@ -7,12 +7,21 @@ and versions are tracked in the repo-root `VERSION` file.
 
 ## [Unreleased]
 
+### Fixed
+
+- Derive Beacon command identity from the packaged `VERSION` file, reject
+  missing or invalid application identity, and verify extracted command identity
+  during trusted release-artifact smoke checks.
+
 ### Documentation
 
 - Organize Beacon onboarding by reader intent, clarify the library/tool/app
   names, and document full local validation without Base. Maintainer procedures
   now live in an indexed guide; required-check guidance reflects the already
   enforced aggregate and completed issue #37.
+
+- Map Beacon and the minimal consumer to every packaged framework module,
+  explain the import styles, and identify unexercised framework features.
 
 ## [0.1.2] - 2026-10-08
 

@@ -42,7 +42,7 @@ jobs:
       BASE_PROJECT_DEFAULT_PRIORITY: P2
       BASE_PROJECT_DEFAULT_SIZE: S
       BASE_PROJECT_DEFAULT_AREA: Product
-      BASE_PROJECT_DEFAULT_INITIATIVE: Adoption Polish
+      BASE_PROJECT_DEFAULT_INITIATIVE: Base Bash Demo
       GH_TOKEN: ${{ secrets.BASE_PROJECT_TOKEN }}
     steps:
       - name: Reconcile Project item
@@ -501,9 +501,9 @@ jobs:
               added_item_json="$(project_intake_gh "add REST Project item" gh api --method POST \
                 "$owner_api_prefix/projectsV2/$project_number/items" \
                 -f type=Issue -F id="$issue_id")"
-              item_id="$(jq -r '.value.id // ""' <<<"$added_item_json")"
-              if [[ -z "$item_id" ]]; then
-                echo "::error::REST Project item add did not return an item id." >&2
+              item_id="$(jq -r '.id // .value.id // empty' <<<"$added_item_json")"
+              if [[ ! "$item_id" =~ ^[1-9][0-9]*$ ]]; then
+                echo "::error::REST Project item add did not return a valid item id." >&2
                 return 1
               fi
             fi

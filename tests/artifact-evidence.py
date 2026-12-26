@@ -127,4 +127,33 @@ with tempfile.TemporaryDirectory(prefix="beacon-evidence-regressions-") as tempo
     check(directory, smoke=True)
     assert marker.read_text() == "synthetic"
 
+    # Coherent metadata cannot hide a command that reports a different version.
+    directory = temp / "command-version"
+    shutil.copytree(original, directory)
+    payload = temp / "version payload"
+    payload.mkdir()
+    helper["verify"](directory, payload)
+    root = payload / stem
+    command = (root / "bin/beacon").read_text()
+    (root / "bin/beacon").write_text(command.replace(
+        "#!/usr/bin/env bash\n",
+        "#!/usr/bin/env bash\n"
+        'if [[ "${1-}" == --version ]]; then\n'
+        "    printf 'beacon 99.0.0\\n'\n"
+        "    exit 0\n"
+        "fi\n",
+        1,
+    ))
+    identity = helper["metadata"](root / "BEACON.release")
+    (directory / sbom_path).write_text(json.dumps(helper["sbom"](root, identity["version"], identity["commit"])))
+    with tarfile.open(directory / archive_name, "w:gz", format=tarfile.USTAR_FORMAT) as target:
+        for path in sorted(p for p in root.rglob("*") if p.is_file()):
+            target.add(path, arcname=stem + "/" + path.relative_to(root).as_posix(), recursive=False)
+    document = json.loads((directory / provenance_path).read_text())
+    document["subject"][0]["digest"]["sha256"] = hashlib.sha256((directory / archive_name).read_bytes()).hexdigest()
+    (directory / provenance_path).write_text(json.dumps(document))
+    sums(directory)
+    check(directory, success=True)
+    check(directory, smoke=True, message="Beacon command version does not match release identity")
+
 print(f"Artifact semantic and archive regressions passed: {count}")
