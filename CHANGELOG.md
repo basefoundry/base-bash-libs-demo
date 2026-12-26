@@ -7,7 +7,11 @@ and versions are tracked in the repo-root `VERSION` file.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Fixed
+
+- Derive Beacon command identity from the packaged `VERSION` file, reject
+  missing or invalid application identity, and verify extracted command identity
+  during trusted release-artifact smoke checks.
 
 ## [0.1.2] - 2026-10-08
 
