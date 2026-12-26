@@ -116,9 +116,9 @@ preparation tools: they never create a tag, GitHub Release, or network request.
    work changes the published version.
 4. Read [`ci-required-checks.md`](ci-required-checks.md) and confirm the exact
    `Required consumer and artifact validation` aggregate is green; it is the
-   intended release-preparation merge gate. [Issue #37](https://github.com/basefoundry/base-bash-libs-demo/issues/37)
-   tracks the separate ruleset update that will enforce this aggregate after
-   its exact context is configured and read back. Run the repository
+   enforced release-preparation merge gate. The original ruleset change is
+   recorded in [completed issue #37](https://github.com/basefoundry/base-bash-libs-demo/issues/37).
+   Run the repository
    validation command, `git diff --check`, and the standalone artifact gate
    above. Review the generated SBOM, provenance, and release notes prepared from
     `docs/release-notes-template.md`.

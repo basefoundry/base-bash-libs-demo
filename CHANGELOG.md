@@ -15,6 +15,11 @@ and versions are tracked in the repo-root `VERSION` file.
 
 ### Documentation
 
+- Organize Beacon onboarding by reader intent, clarify the library/tool/app
+  names, and document full local validation without Base. Maintainer procedures
+  now live in an indexed guide; required-check guidance reflects the already
+  enforced aggregate and completed issue #37.
+
 - Map Beacon and the minimal consumer to every packaged framework module,
   explain the import styles, and identify unexercised framework features.
 
