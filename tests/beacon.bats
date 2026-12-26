@@ -10,6 +10,50 @@ teardown() {
     rm -rf "$TEST_ROOT"
 }
 
+prepare_version_fixture() {
+    VERSION_FIXTURE="$TEST_ROOT/application path"
+    mkdir -p "$VERSION_FIXTURE/bin" "$VERSION_FIXTURE/lib"
+    cp "$REPO_ROOT/bin/beacon" "$VERSION_FIXTURE/bin/beacon"
+    cp "$REPO_ROOT/lib/beacon.sh" "$VERSION_FIXTURE/lib/beacon.sh"
+    ln -s "$REPO_ROOT/vendor" "$VERSION_FIXTURE/vendor"
+}
+
+@test "command version matches the canonical VERSION file" {
+    expected_version="$(< "$REPO_ROOT/VERSION")"
+    run "$REPO_ROOT/bin/beacon" --version
+    [ "$status" -eq 0 ]
+    [ "$output" = "beacon $expected_version" ]
+}
+
+@test "command version follows its packaged VERSION from another directory" {
+    prepare_version_fixture
+    printf '7.8.9-rc.1' > "$VERSION_FIXTURE/VERSION"
+    cd "$TEST_ROOT"
+    run "$VERSION_FIXTURE/bin/beacon" --version
+    [ "$status" -eq 0 ]
+    [ "$output" = "beacon $(< "$VERSION_FIXTURE/VERSION")" ]
+    run "$VERSION_FIXTURE/bin/beacon" --help
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"status"* ]]
+}
+
+@test "missing application VERSION fails with an identity diagnostic" {
+    prepare_version_fixture
+    run "$VERSION_FIXTURE/bin/beacon" --version
+    [ "$status" -eq 1 ]
+    [[ "$output" == *"readable application VERSION file"* ]]
+}
+
+@test "invalid application VERSION fails before command execution" {
+    prepare_version_fixture
+    for invalid_version in '' 'not-a-version' 'v1.2.3' '01.2.3' '1.2.3 extra' $'1.2.3\n4.5.6'; do
+        printf '%s\n' "$invalid_version" > "$VERSION_FIXTURE/VERSION"
+        run "$VERSION_FIXTURE/bin/beacon" --version
+        [ "$status" -eq 1 ]
+        [[ "$output" == *"Invalid Beacon application VERSION"* ]]
+    done
+}
+
 @test "user configuration is honored and an explicit missing file fails" {
     printf 'workspace=%s/missing\n' "$TEST_ROOT" > "$TEST_ROOT/user.conf"
     run "$REPO_ROOT/bin/beacon" plan --user-config "$TEST_ROOT/user.conf"

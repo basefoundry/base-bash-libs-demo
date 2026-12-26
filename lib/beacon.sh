@@ -8,8 +8,15 @@ base_launcher_import_base_bash_lib \
 
 base_require_version 2.0.0 || base_std_fatal_error "Beacon requires Base Bash 2.0.0 or newer."
 
+[[ -f "$beacon_project_root/VERSION" && -r "$beacon_project_root/VERSION" ]] ||
+    base_std_fatal_error "Beacon requires a readable application VERSION file."
+beacon_application_version="$(< "$beacon_project_root/VERSION")" ||
+    base_std_fatal_error "Unable to read the Beacon application VERSION file."
+[[ "$beacon_application_version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-(alpha|beta|rc)\.[1-9][0-9]*)?$ ]] ||
+    base_std_fatal_error "Invalid Beacon application VERSION; expected a supported release version."
+
 base_cli_model_init beacon \
-    name=beacon version=0.1.0 \
+    name=beacon version="$beacon_application_version" \
     description="Offline support-bundle collector" handler=beacon_dispatch
 base_cli_command beacon status "Show fixture and framework readiness" handler=beacon_dispatch
 base_cli_command beacon plan "Describe bundle inputs and redactions" handler=beacon_dispatch

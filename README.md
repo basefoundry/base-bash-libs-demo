@@ -58,6 +58,10 @@ vendored launcher discovers it automatically.
 ./bin/beacon verify
 ```
 
+`./bin/beacon --version` reports the application version from its packaged
+`VERSION` file. Missing or invalid application identity fails with a diagnostic.
+The framework version is independent and appears in `status` output.
+
 The default input is the deterministic fixture in `fixtures/workspace`. Real
 collection writes only to `.beacon-output/beacon-support`. Remove that
 directory before repeating the real collection, or select an unused destination:
