@@ -89,6 +89,8 @@ done
 source tests/spdx-validator.sh
 spdx_validator_preflight || exit $?
 
+"$SPDX_VALIDATOR_PYTHON" tests/project-intake-test.py || exit $?
+
 ./scripts/verify-vendor || exit $?
 
 command -v shellcheck > /dev/null 2>&1 || {
