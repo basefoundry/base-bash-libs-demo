@@ -92,9 +92,9 @@ running `basectl test`.
 Before merging release-preparation work, confirm the exact
 `Required consumer and artifact validation` aggregate described in
 [`docs/ci-required-checks.md`](docs/ci-required-checks.md) is green. It is the
-intended repository gate for the pull request; [issue #37](https://github.com/basefoundry/base-bash-libs-demo/issues/37)
-tracks enabling it as an enforced required ruleset check after the exact
-context is configured and read back.
+enforced repository gate for the pull request. The original ruleset change is
+recorded in [completed issue #37](https://github.com/basefoundry/base-bash-libs-demo/issues/37);
+the live rule requires this exact aggregate check name.
 
 ## AI Context Maintenance
 

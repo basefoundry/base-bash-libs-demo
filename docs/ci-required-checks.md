@@ -30,10 +30,11 @@ ruleset-safe replacement for the original pull-request run.
 
 The required-check setting is repository policy, not workflow source. Updating
 these workflows does not change the live GitHub ruleset or grant a bypass. The
-authorized ruleset update remains tracked by
-[issue #37](https://github.com/basefoundry/base-bash-libs-demo/issues/37); after
-that change, verify that the ruleset requires the exact aggregate check name
-above for pull requests targeting `main`.
+completed ruleset change is recorded in
+[issue #37](https://github.com/basefoundry/base-bash-libs-demo/issues/37). The live
+rule requires the exact aggregate check above for pull requests targeting `main`.
+Recheck the live setting when changing the required-check contract; this guide
+neither changes the ruleset nor grants a bypass.
 
 For local validation, run `./tests/validate.sh` with
 `SPDX_VALIDATOR_PYTHON` pointing to the Python 3.13 validator environment prepared
