@@ -2,6 +2,28 @@
 
 Thank you for improving this project.
 
+## Local validation without Base
+
+Base is optional for contributing. Install a supported Bash (tested minimum
+4.2.53), BATS, ShellCheck and Python 3.13 using your platform's supported tools.
+From the repository root, prepare the independent validator and run the suite:
+
+```bash
+python3.13 -m venv /tmp/beacon-spdx-validator
+/tmp/beacon-spdx-validator/bin/python -m pip install --require-hashes -r tests/requirements-artifacts.txt
+export SPDX_VALIDATOR_PYTHON=/tmp/beacon-spdx-validator/bin/python
+./tests/validate.sh
+```
+
+The existing hash lock includes the artifact validator and its YAML parser.
+Dependency preparation and the external-consumer walkthrough's initial release
+preparation need network access; Beacon itself runs offline. The suite verifies
+the committed vendor, ShellCheck, executable documentation, BATS cases, candidate
+behavior and deterministic artifacts. Its exit status is authoritative.
+See the [maintainer guide](docs/maintainer-guide.md) for optional Base commands
+and release/candidate checks, and the [validator contract](docs/release-process.md#standalone-artifact-gate)
+for interpreter support and dependency refresh rules.
+
 ## Workflow
 
 1. Create or choose a GitHub issue before starting implementation work.

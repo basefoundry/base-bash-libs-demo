@@ -18,6 +18,10 @@ Choose the shortest path that answers your current question.
 
 ## Operate and maintain
 
+[Maintainer guide](maintainer-guide.md) collects development, standalone artifact
+and compatibility commands; Base-free contributor setup lives in
+[CONTRIBUTING.md](../CONTRIBUTING.md#local-validation-without-base).
+
 5. [Lifecycle and automation](lifecycle-and-automation.md) demonstrates normal,
    failure, interruption, cleanup, non-interactive, and redaction contracts.
 6. [Bundle format and trust boundary](bundle-format-and-trust-boundary.md)

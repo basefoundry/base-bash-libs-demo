@@ -19,8 +19,15 @@ grep -Fq '[adoption decision guide](should-i-use-base-bash-libs.md)' "$docs_cont
 grep -Fq '[five-minute Beacon tutorial](five-minute-tutorial.md)' "$docs_contract_decision"
 grep -Fq '[Beacon documentation and recommended reading path](docs/README.md)' "$docs_contract_readme"
 grep -Fq '[use Base Bash in your project](docs/use-in-your-project.md)' "$docs_contract_readme"
+for docs_contract_heading in '## Try it' '## Understand it' '## Adopt it' '## Contribute and release'; do
+    grep -Fqx "$docs_contract_heading" "$docs_contract_readme"
+done
+head -n 40 "$docs_contract_readme" | grep -Fq './bin/beacon --help'
+grep -Fq 'Local validation without Base' "$docs_contract_root/CONTRIBUTING.md"
+grep -Fq 'python3.13 -m venv' "$docs_contract_root/CONTRIBUTING.md"
+grep -Fq '[maintainer guide](docs/maintainer-guide.md)' "$docs_contract_readme"
 grep -Fq '### Expected output' "$docs_contract_readme"
-grep -Fq '## Troubleshooting' "$docs_contract_readme"
+grep -Fq '### Troubleshooting' "$docs_contract_readme"
 grep -Fq 'framework_provenance=release-artifact' "$docs_contract_readme"
 grep -Fq 'dry_run=true' "$docs_contract_readme"
 grep -Fq 'verified=true' "$docs_contract_readme"
@@ -84,7 +91,7 @@ done
 }
 grep -Fq 'Scheduled runs cover both release rows' "$docs_contract_root/docs/framework-updates.md"
 grep -Fq 'leaving that input blank runs both rows' "$docs_contract_root/docs/framework-updates.md"
-grep -Fq 'v2.0.0 rollback baseline and the committed v2.2.0' "$docs_contract_readme"
+grep -Fq 'v2.0.0 rollback baseline and the committed v2.2.0' "$docs_contract_root/docs/maintainer-guide.md"
 grep -Fq '[bundle format and trust boundary](docs/bundle-format-and-trust-boundary.md)' "$docs_contract_readme"
 grep -Fq 'Bundle schema 1' "$docs_contract_root/docs/bundle-format-and-trust-boundary.md"
 grep -Fq 'Configuration precedence' "$docs_contract_root/docs/bundle-format-and-trust-boundary.md"
