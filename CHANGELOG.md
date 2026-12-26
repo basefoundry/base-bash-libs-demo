@@ -7,6 +7,12 @@ and versions are tracked in the repo-root `VERSION` file.
 
 ## [Unreleased]
 
+### Fixed
+
+- Derive Beacon command identity from the packaged `VERSION` file, reject
+  missing or invalid application identity, and verify extracted command identity
+  during trusted release-artifact smoke checks.
+
 ### Documentation
 
 - Map Beacon and the minimal consumer to every packaged framework module,

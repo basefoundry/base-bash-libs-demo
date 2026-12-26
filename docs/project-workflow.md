@@ -33,3 +33,20 @@ the pull-request branch.
 For recovery, maintainers can dispatch Project Intake with either an issue
 number or a pull-request number. A pull-request dispatch re-applies the status
 and linkage rules to the current PR state.
+
+## Project Intake recovery
+
+The existing REST fallback accepts the current root-level item `id` and the
+legacy nested `value.id` response, rejecting missing or malformed IDs before
+field operations. Its Initiative default follows `.github/base-project.yml`
+(`Base Bash Demo`); existing valid values are preserved.
+
+After a partial sync, replay Project Intake with `workflow_dispatch` and the
+same issue number. It finds the existing item before adding, then verifies the
+managed fields. Read back membership and values before treating recovery as
+complete. This repair does not apply the separate governance-adoption train.
+
+Offline response, default and replay fixtures run through
+`tests/project-intake-test.py` using the prepared SPDX-validator Python
+environment, which includes the existing pinned YAML parser. They also run in
+`tests/validate.sh` and never contact GitHub.

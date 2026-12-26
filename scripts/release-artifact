@@ -349,7 +349,7 @@ artifact_build() {
 
 
 artifact_verify() {
-    local output="${1-}" smoke="${2-}" temporary payload_root version framework_version framework_commit status_output
+    local output="${1-}" smoke="${2-}" temporary payload_root version framework_version framework_commit status_output version_output
     local -a roots=()
     [[ -d "$output" ]] || { artifact_error 'Artifact directory does not exist.'; return 2; }
     output="$(cd -- "$output" && pwd -P)" || return 2
@@ -364,6 +364,11 @@ artifact_verify() {
         framework_commit="$(artifact_metadata_value "$payload_root/BEACON.release" framework_commit)" || exit 1
         if [[ "$smoke" == --trusted-smoke ]]; then
             "$payload_root/scripts/verify-vendor" > /dev/null || exit 1
+            version_output="$("$payload_root/bin/beacon" --version)" || exit 1
+            [[ "$version_output" == "beacon $version" ]] || {
+                artifact_error 'Beacon command version does not match release identity.'
+                exit 1
+            }
             status_output="$("$payload_root/bin/beacon" status)" || exit 1
             grep -Fqx "framework_version=$framework_version" <<< "$status_output" || exit 1
             grep -Fqx "framework_commit=$framework_commit" <<< "$status_output" || exit 1
