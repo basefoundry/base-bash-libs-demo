@@ -7,7 +7,10 @@ and versions are tracked in the repo-root `VERSION` file.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Documentation
+
+- Map Beacon and the minimal consumer to every packaged framework module,
+  explain the import styles, and identify unexercised framework features.
 
 ## [0.1.2] - 2026-10-08
 
