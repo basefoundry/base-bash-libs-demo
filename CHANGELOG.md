@@ -7,7 +7,10 @@ and versions are tracked in the repo-root `VERSION` file.
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Documentation
+
+- Add executable scratch-copy exercises for extending Beacon and the minimal
+  consumer, including generated help, enum validation and configuration precedence.
 
 ## [0.1.2] - 2026-10-08
 
