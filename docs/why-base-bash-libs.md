@@ -19,6 +19,46 @@ Beacon is useful evidence because it consumes only the public API committed in
 | Repeat checked directory, file, and command handling | `base_std_safe_mkdir`, `base_std_safe_truncate`, and `base_std_run` provide consistent failure behavior | Bundle layout, manifest format, and domain-specific diagnostics |
 | Display the dependency that actually ran | `base_require_version` and the immutable `BASE_BASH_LIBS_VERSION`, `BASE_BASH_LIBS_COMMIT`, `BASE_BASH_LIBS_DIRTY_STATE`, and `BASE_BASH_LIBS_PROVENANCE` values expose package identity | Beacon's independent application version and release lifecycle |
 
+## Framework coverage and import styles
+
+Beacon is one reference application, not a demonstration of every framework
+feature. This map follows the committed `vendor/base-bash-libs/base_api_manifest.yaml`
+(v2.2.0). “Covered” identifies an actual application/launcher use; it does not
+claim exhaustive coverage of every public symbol in the module.
+
+| Module | Beacon | Minimal consumer | Evidence and next reference |
+| --- | --- | --- | --- |
+| `std` | Covered | Covered | Beacon calls `base_std_make_temp_dir` and checked file/command helpers in [`lib/beacon.sh`](../lib/beacon.sh); the minimal consumer uses `base_std_import` in [`examples/minimal-cli`](../examples/minimal-cli). See the [stdlib reference](https://github.com/basefoundry/base-bash-libs/blob/v2.2.0/lib/bash/std/README.md). |
+| `process` | Not covered | Not covered | The preview process supervisor is outside these examples; see the [process reference](https://github.com/basefoundry/base-bash-libs/blob/v2.2.0/lib/bash/process/README.md). |
+| `file` | Covered | Not covered | `beacon_collect` updates bundle README sections through `base_file_update_file_section`; see the [file reference](https://github.com/basefoundry/base-bash-libs/blob/v2.2.0/lib/bash/file/README.md). |
+| `git` | Covered | Not covered | `beacon_status` and `beacon_collect` call `base_git_get_current_branch`; see the [Git reference](https://github.com/basefoundry/base-bash-libs/blob/v2.2.0/lib/bash/git/README.md). |
+| `gh` | Not covered | Not covered | Neither offline app calls the GitHub helpers; see the [GitHub reference](https://github.com/basefoundry/base-bash-libs/blob/v2.2.0/lib/bash/gh/README.md). |
+| `str` | Covered | Not covered | Beacon trims and uppercases secret keys and joins input names; see the [string reference](https://github.com/basefoundry/base-bash-libs/blob/v2.2.0/lib/bash/str/README.md). |
+| `arg` | Not covered | Not covered | Both applications use the declarative `cli` parser rather than the lower-level argument helpers; see the [argument reference](https://github.com/basefoundry/base-bash-libs/blob/v2.2.0/lib/bash/arg/README.md). |
+| `list` | Covered | Not covered | Beacon appends, deduplicates and counts selected files/secret values; see the [list reference](https://github.com/basefoundry/base-bash-libs/blob/v2.2.0/lib/bash/list/README.md). |
+| `cli` | Covered | Covered | Both examples declare a model, commands and argument rules; see the [CLI reference](https://github.com/basefoundry/base-bash-libs/blob/v2.2.0/lib/bash/cli/README.md). |
+| `app` | Covered | Not covered | Beacon declares typed configuration and lifecycle hooks; see the [application reference](https://github.com/basefoundry/base-bash-libs/blob/v2.2.0/lib/bash/app/README.md). |
+| `launcher` | Covered | Covered | [`bin/beacon`](../bin/beacon) delegates to the verified launcher; the minimal consumer uses its `base-bash` shebang. See the [launcher contract](https://github.com/basefoundry/base-bash-libs/blob/v2.2.0/docs/v2-api-contract.md). |
+
+Beacon uses `base_launcher_import_base_bash_lib` to name its six optional
+modules through the executable launcher's boundary. The minimal consumer uses
+`base_std_import cli/lib_cli.sh`, the public package-relative module-loading
+contract available after that same launcher has initialized the stdlib. Both
+styles use the selected package rather than an unpinned path. Use the launcher
+for a managed executable; use stdlib imports after explicit initialization
+when embedding the sourceable libraries in an existing script.
+
+The **stdlib-only style** (`source lib_std.sh` followed by explicit `base_init`)
+is not a Beacon exercise. The [upstream installation guide](https://github.com/basefoundry/base-bash-libs/blob/v2.2.0/README.md)
+shows it. Neither app demonstrates the `base-bash init --profile standard`
+scaffold, the `base-bash check --project` project inspector, or
+`scripts/library-bundle` distribution; see the upstream
+[consumer-kit guide](https://github.com/basefoundry/base-bash-libs/blob/v2.2.0/docs/consumer-kit-contribution.md)
+and [single-file distribution guide](https://github.com/basefoundry/base-bash-libs/blob/v2.2.0/docs/single-file-distribution.md).
+The repository's vendor checks are packaging evidence, not extra application
+coverage. `tests/docs-contracts.sh` rejects a missing or duplicated module row
+when the vendored API manifest changes.
+
 ## Code-level before and after
 
 The following examples are illustrative, not Beacon's history. They show the

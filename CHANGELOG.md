@@ -13,6 +13,11 @@ and versions are tracked in the repo-root `VERSION` file.
   missing or invalid application identity, and verify extracted command identity
   during trusted release-artifact smoke checks.
 
+### Documentation
+
+- Map Beacon and the minimal consumer to every packaged framework module,
+  explain the import styles, and identify unexercised framework features.
+
 ## [0.1.2] - 2026-10-08
 
 ### Documentation

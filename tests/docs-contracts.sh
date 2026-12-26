@@ -200,4 +200,8 @@ for docs_contract_symbol in "${docs_contract_symbols[@]}"; do
     }
 done
 
+
+"${SPDX_VALIDATOR_PYTHON:-python3}" "$docs_contract_root/tests/module-coverage.py" \
+    "$docs_contract_manifest" "$docs_contract_why"
+
 printf 'Adoption documentation contracts passed.\n'
